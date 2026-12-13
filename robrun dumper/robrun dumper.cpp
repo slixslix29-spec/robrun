@@ -52,9 +52,29 @@ static const PatDef g_patterns[] = {
 // ─────────────────────────────────────────────────────────────
 //  MAIN
 // ─────────────────────────────────────────────────────────────
+// Forward-declare the real logic so main() can wrap it cleanly.
+static int Run();
+
+// main() has exactly ONE exit point – the window never closes on its own.
 int main() {
     SetConsoleOutputCP(CP_UTF8);
+    int result = 0;
+    __try {
+        result = Run();
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        printf("\n[!] Unhandled exception 0x%08lX – please report this.\n",
+               GetExceptionCode());
+        result = 2;
+    }
+    printf("\nPress Enter to exit...");
+    getchar();
+    return result;
+}
 
+// ─────────────────────────────────────────────────────────────
+//  All dumper logic lives here.
+// ─────────────────────────────────────────────────────────────
+static int Run() {
     printf("╔══════════════════════════════════════════════╗\n"
            "║   ROB RUN – Full Offset Dumper  v5.0         ║\n"
            "║   github.com/slixslix29-spec/robrun          ║\n"
@@ -64,17 +84,18 @@ int main() {
     DWORD pid = FindProcessByName(L"ROB RUN.EXE");
     if (!pid) {
         printf("[-] ROB RUN.exe not found.\n"
-               "    Start the game and run this tool as Administrator.\n");
-        getchar(); return 1;
+               "    -> Start the game first, then run this as Administrator.\n");
+        return 1;
     }
     printf("[+] PID: %lu\n", pid);
 
     ScopedHandle hProc(OpenProcess(
         PROCESS_VM_READ | PROCESS_QUERY_INFORMATION, FALSE, pid));
     if (!hProc.ok()) {
-        printf("[-] OpenProcess failed (%lu). Run as Administrator.\n",
+        printf("[-] OpenProcess failed (error %lu).\n"
+               "    -> Right-click the exe and choose 'Run as Administrator'.\n",
                GetLastError());
-        getchar(); return 1;
+        return 1;
     }
 
     // ── 2. Create output directory and open files ────────
@@ -88,7 +109,7 @@ int main() {
 
     if (!fOff || !fCsv || !fRegT || !fStrA || !fStrW) {
         printf("[-] Cannot create output files in robrun_dump\\\n");
-        getchar(); return 1;
+        return 1;
     }
 
     fCsv << "Type,Module,Name,VA,RVA,Extra\n";
@@ -265,8 +286,6 @@ int main() {
            "║  robrun_dump\\strings_*.txt strings + VAs    ║\n"
            "║  robrun_dump\\regions.txt   memory map        ║\n"
            "║  robrun_dump\\full_raw.bin  raw binary        ║\n"
-           "╚══════════════════════════════════════════════╝\n\n"
-           "Press Enter to exit...");
-    getchar();
+           "╚══════════════════════════════════════════════╝\n");
     return 0;
 }
