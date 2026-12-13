@@ -150,7 +150,7 @@ void ExtractUtf16(const std::vector<uint8_t>& buf, uintptr_t base,
         uint16_t wc = 0;
         memcpy(&wc, buf.data() + i, 2);
         if (wc >= 0x20 && wc <= 0x7E) {
-            cur += (char)wc;
+            cur += static_cast<char>(wc & 0xFF);
         } else {
             if (cur.size() >= minLen)
                 out << Hex16(base + i - cur.size() * 2) << "  " << cur << '\n';

@@ -14,7 +14,8 @@ DWORD FindProcessByName(const wchar_t* target) {
     std::wstring t = target;
     for (auto& c : t) c = towupper(c);
 
-    PROCESSENTRY32W pe{ .dwSize = sizeof(pe) };
+    PROCESSENTRY32W pe{};
+    pe.dwSize = sizeof(pe);
     if (!Process32FirstW(snap, &pe)) return 0;
     do {
         std::wstring n = pe.szExeFile;
@@ -31,7 +32,8 @@ std::vector<ModInfo> EnumModules(DWORD pid) {
     if (!snap.ok()) return {};
 
     std::vector<ModInfo> out;
-    MODULEENTRY32W me{ .dwSize = sizeof(me) };
+    MODULEENTRY32W me{};
+    me.dwSize = sizeof(me);
     if (!Module32FirstW(snap, &me)) return out;
     do {
         out.push_back({ me.szModule, me.szExePath,

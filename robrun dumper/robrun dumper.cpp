@@ -23,6 +23,7 @@
 #include "utils.h"
 
 #include <cstdio>
+#include <stdexcept>
 #include <filesystem>
 #include <iomanip>
 
@@ -59,11 +60,13 @@ static int Run();
 int main() {
     SetConsoleOutputCP(CP_UTF8);
     int result = 0;
-    __try {
+    try {
         result = Run();
-    } __except (EXCEPTION_EXECUTE_HANDLER) {
-        printf("\n[!] Unhandled exception 0x%08lX – please report this.\n",
-               GetExceptionCode());
+    } catch (const std::exception& ex) {
+        printf("\n[!] Exception: %s\n", ex.what());
+        result = 2;
+    } catch (...) {
+        printf("\n[!] Unknown exception caught.\n");
         result = 2;
     }
     printf("\nPress Enter to exit...");
