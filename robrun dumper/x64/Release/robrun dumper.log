@@ -1,0 +1,7 @@
+﻿  robrun dumper.cpp
+  Generating code
+  6 of 256 functions ( 2.3%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    19 functions had inline decision re-evaluated but remain unchanged
+  Finished generating code
+  robrun dumper.vcxproj -> C:\Users\slix\source\repos\robrun dumper\x64\Release\robrun dumper.exe
