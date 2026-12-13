@@ -139,7 +139,18 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="dumper.cpp" />
+    <ClCompile Include="memory.cpp" />
+    <ClCompile Include="pe_parser.cpp" />
     <ClCompile Include="robrun dumper.cpp" />
+    <ClCompile Include="scanner.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="dumper.h" />
+    <ClInclude Include="memory.h" />
+    <ClInclude Include="pe_parser.h" />
+    <ClInclude Include="scanner.h" />
+    <ClInclude Include="utils.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
